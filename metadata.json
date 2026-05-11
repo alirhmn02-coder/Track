@@ -1,0 +1,12 @@
+{
+  "name": "Artha AI - Pencatat Keuangan Pintar",
+  "description": "Aplikasi pencatat pemasukan dan pengeluaran berbasis AI yang dapat memindai struk belanja menggunakan Gemini AI.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "Pemindaian Struk AI",
+    "Pencatatan Keuangan Manual",
+    "Dashboard Keuangan"
+  ]
+}

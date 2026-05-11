@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Catatan pemasukan atau pengeluaran pengguna",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["pemasukan", "pengeluaran"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Nominal transaksi"
+        },
+        "category": {
+          "type": "string",
+          "description": "Kategori transaksi"
+        },
+        "description": {
+          "type": "string",
+          "description": "Deskripsi transaksi"
+        },
+        "date": {
+          "type": "string",
+          "description": "Tanggal transaksi YYYY-MM-DD"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Waktu pembuatan"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "price": { "type": "number" },
+              "quantity": { "type": "number" }
+            }
+          }
+        }
+      },
+      "required": ["type", "amount", "category", "description", "date", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Koleksi transaksi milik pengguna"
+    }
+  }
+}
